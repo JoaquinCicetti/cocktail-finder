@@ -1,4 +1,9 @@
+# cocktail-finder
+
+Search cocktails as you type, open one for its recipe, and keep your favourites.
+
 ## Motivation
+
 This project was created to solve this React challenge:
 
 The goal is to build an auto suggest feature. The user can type in the input search and the app
@@ -10,6 +15,7 @@ The API endpoint that should be consumed for this purpose is: [https://www.theco
 In this example “vodka” is the filter typed in the input search.
 This returns a JSON list of cocktails, and the information needed in order to populate each row
 of the list.
+
 ```
 interface Cocktail {
     dateModified: Date;
@@ -55,68 +61,37 @@ interface Cocktail {
 
 ## Rules
 
-* Use the React 16.8+.
-* Use a Loader (indicator) while api is fetching. Please handle this case on the code.
-* Use Redux with Thunk
-* Implement​ ​ some​ ​ typed data ( PropTypes / Flow.js / Typescript )
-* Event onPress in each item​ is not required.
-* Please, don’t create more features than we are asking in this document. 😅
-* Create a Readme with “​ Minimal​ ” instructions on how to run the application and specify
-the libraries that you used.
+- Use the React 16.8+.
+- Use a Loader (indicator) while api is fetching. Please handle this case on the code.
+- Use Redux with Thunk
+- Implement​ ​ some​ ​ typed data ( PropTypes / Flow.js / Typescript )
+- Event onPress in each item​ is not required.
+- Please, don’t create more features than we are asking in this document. 😅
+- Create a Readme with “​ Minimal​ ” instructions on how to run the application and specify
+  the libraries that you used.
 
-## Demo
-You can see a demo on [https://joaquincicetti.github.io/cocktail-finder/](https://joaquincicetti.github.io/cocktail-finder/)
+## History
 
-# Docs
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+- **2019.** Written in three days for the challenge above: Create React App, React 16, Redux with
+  Thunk, node-sass and react-pose. As an extra, favourites were shared by every visitor through
+  Firebase's real-time database. Published on GitHub Pages.
+- **Later.** The Firebase project was shut down, which broke the app on load.
+- **2026.** Rebuilt on Vite, React 19, Redux Toolkit and Motion. Favourites are now yours only and
+  live in `localStorage`. Fixed along the way: the search waits until you stop typing, a slow old
+  answer can no longer replace a newer one, special characters are escaped, API failures are shown,
+  and opening a recipe no longer adds it to favourites (there is a heart button for that).
 
-## Available Scripts
+## Develop
 
-In the project directory, you can run:
+```sh
+pnpm install
+pnpm dev      # http://localhost:5173
+pnpm check    # types, lint, format, tests
+pnpm build
+```
 
-### `yarn start`
+Libraries: React, Redux Toolkit, React Redux, Motion, Flubber, Sass. Data from
+[TheCocktailDB](https://www.thecocktaildb.com/).
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
-
-### `yarn test`
-
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn build`
-
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (Webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Animations
-The animations were created with [React-pose](https://popmotion.io/pose/)
-
-### SVG morphing
-By combining a path morphing library like [Flubber](https://github.com/veltman/flubber) with Pose, we can declaratively animate between any two SVG paths.
-
-
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Pushes to `master` publish `dist/` to the [lab](https://joaquincicetti.com.ar) when the
+`LAB_DEPLOY_TOKEN` secret is set.
