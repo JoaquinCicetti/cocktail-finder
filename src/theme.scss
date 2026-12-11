@@ -1,5 +1,5 @@
-
-$animationTime: .240s;
+$animationTime: 0.24s;
+$primaryColor: #ed5e93;
 $themes: (
     light: (
         backgroundColor: #f0f0f0,
@@ -7,7 +7,7 @@ $themes: (
         textColor: #4f4f4f,
         borderColor: #e8e8e8,
         shadowColor: #cecece,
-        primaryColor: #ed5e93,
+        primaryColor: $primaryColor,
         lightPrimaryColor: #ed5e9322,
     ),
     dark: (
@@ -16,7 +16,7 @@ $themes: (
         textColor: #a8a8a8,
         borderColor: #555,
         shadowColor: #dedede,
-        primaryColor: #ed5e93,
+        primaryColor: $primaryColor,
         lightPrimaryColor: #ed5e9322,
     ),
 );

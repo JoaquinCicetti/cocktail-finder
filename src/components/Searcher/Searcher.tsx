@@ -1,41 +1,54 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
-import { search, clearCocktails } from './../../redux/actions';
-import { MorphingIcon } from '../';
+import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { useDebouncedValue } from '../../hooks';
+import { clearCocktails, search } from '../../store/searchSlice';
+import { useAppDispatch } from '../../store/store';
+import MorphingIcon from '../MorphingIcon/MorphingIcon';
 import './Searcher.scss';
 
-const Searcher: React.FC = () => {
+const MIN_LETTERS = 3;
+const TYPING_PAUSE_MS = 300;
+
+function Searcher() {
     const [filter, setFilter] = useState('');
-    const dispatch = useDispatch();
-    const inputRef = useRef<HTMLInputElement>(null);
-    const onSearcherChange = (event: React.ChangeEvent<HTMLInputElement>): void => {
-        const value = event.target.value;
-        if (value.length > 2) dispatch(search(value));
-        else if (!value.length) dispatch(clearCocktails());
-        setFilter(value);
+    const term = useDebouncedValue(filter.trim(), TYPING_PAUSE_MS);
+    const dispatch = useAppDispatch();
+    const input = useRef<HTMLInputElement>(null);
+
+    useEffect(() => {
+        if (term.length < MIN_LETTERS) {
+            dispatch(clearCocktails());
+            return;
+        }
+        const request = dispatch(search(term));
+        return () => request.abort();
+    }, [term, dispatch]);
+
+    const onSearcherChange = (event: ChangeEvent<HTMLInputElement>) => {
+        setFilter(event.target.value);
     };
 
-    const clearSearcher = (event: React.MouseEvent<HTMLButtonElement, MouseEvent>): void => {
-        dispatch(clearCocktails());
+    const clearSearcher = () => {
         setFilter('');
-        if (inputRef && inputRef.current !== null) inputRef.current.focus();
+        dispatch(clearCocktails());
+        input.current?.focus();
     };
-    useEffect(() => {
-        if (inputRef && inputRef.current !== null) inputRef.current.focus();
-    }, []);
+
     return (
-        <div className="searcher">
+        <div className="searcher" role="search">
             <input
+                type="search"
+                aria-label="Search cocktails"
                 placeholder="Search your favorite cocktail"
                 value={filter}
                 onChange={onSearcherChange}
-                ref={inputRef}
+                ref={input}
+                autoFocus
             />
-            <button title="Clear" className="clearButton" onClick={clearSearcher}>
+            <button type="button" title="Clear" className="clearButton" onClick={clearSearcher}>
                 <MorphingIcon icon={filter ? 'clear' : 'searching'} />
             </button>
         </div>
     );
-};
+}
 
 export default Searcher;

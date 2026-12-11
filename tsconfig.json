@@ -1,21 +1,18 @@
 {
     "compilerOptions": {
-        "allowJs": true,
-        "esModuleInterop": true,
-        "forceConsistentCasingInFileNames": true,
-        "isolatedModules": true,
-        "jsx": "react",
-        "lib": ["dom", "dom.iterable", "esnext"],
-        "noEmit": true,
+        "target": "es2022",
+        "lib": ["ES2022", "DOM", "DOM.Iterable"],
         "module": "esnext",
-        "moduleResolution": "node",
+        "moduleResolution": "bundler",
+        "types": ["vite/client"],
         "resolveJsonModule": true,
+        "jsx": "react-jsx",
+        "strict": true,
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
         "skipLibCheck": true,
-        "strict": false,
-        "target": "es5",
-        "allowSyntheticDefaultImports": true,
-        "typeRoots": ["./types", "./node_modules/@types"]
+        "noEmit": true
     },
-    "include": ["src"],
-    "exclude": ["node_modules", "types"]
+    "include": ["src", "types", "vite.config.ts"]
 }

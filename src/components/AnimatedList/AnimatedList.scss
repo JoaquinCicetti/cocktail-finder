@@ -1,5 +1,4 @@
-@import '../../themify.scss';
-@import '../../theme.scss';
+@use '../../themify' as *;
 .animatedList {
     display: flex;
     flex-direction: column;
@@ -7,7 +6,7 @@
     align-items: center;
     padding: 0;
     overflow-y: auto;
-    width: 100vw;
+    width: 100%;
     box-sizing: border-box;
     margin-top: 1em;
     ul {
@@ -16,21 +15,53 @@
         margin: 0;
         max-width: 720px;
         padding: 0 1em;
+        list-style: none;
     }
 
     .animatedItem {
         width: 100%;
         margin-bottom: 1em;
-        padding: 0.2em;
+        position: relative;
         border-radius: 4px;
-        display: flex;
-        justify-content: flex-start;
         box-sizing: border-box;
         transition: all $animationTime ease;
-        cursor: pointer;
-        &:focus,
-        &:active {
-            outline: none;
+        .details {
+            width: 100%;
+            padding: 0.2em;
+            display: flex;
+            justify-content: flex-start;
+            box-sizing: border-box;
+            border: none;
+            border-radius: 4px;
+            background: none;
+            color: inherit;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+            &:focus-visible {
+                outline: 2px solid $primaryColor;
+            }
+        }
+        .favoriteButton {
+            position: absolute;
+            top: 0.6em;
+            right: 0.6em;
+            display: flex;
+            padding: 0.5em;
+            border: none;
+            border-radius: 50%;
+            background: none;
+            cursor: pointer;
+            opacity: 0.35;
+            transition: opacity $animationTime ease;
+            &:hover,
+            &.active {
+                opacity: 1;
+            }
+            &:focus-visible {
+                opacity: 1;
+                outline: 2px solid $primaryColor;
+            }
         }
         @include themify($themes) {
             background-color: themed('alternativeBackgroundColor');
@@ -54,13 +85,22 @@
             width: 100%;
             padding: 1em;
             overflow-y: hidden;
-            li {
-                margin-left: 1em;
+            span {
+                display: block;
             }
-            p {
+            .facts > span {
                 margin: 0.4em 0;
             }
+            .label,
+            b {
+                display: inline;
+            }
+            .ingredient {
+                display: list-item;
+                margin: 0 0 0 2em;
+            }
             .title {
+                padding-right: 2em;
                 text-transform: uppercase;
                 font-weight: bold;
                 font-size: 1.2em;
@@ -86,6 +126,7 @@
                 display: -webkit-box;
                 -webkit-box-orient: vertical;
                 -webkit-line-clamp: 5;
+                line-clamp: 5;
             }
         }
         .description.expanded {
@@ -95,19 +136,16 @@
         }
     }
 }
-.clicks {
-    position: fixed;
-    top: 0.2em;
-}
 @media (max-width: 480px) {
     .animatedList {
         .animatedItem {
             width: 80vw;
-            flex-direction: column;
-            align-items: center;
-            box-sizing: border-box;
             margin: 0 auto 2em;
-            padding: 0.5em 1.5em;
+            .details {
+                flex-direction: column;
+                align-items: center;
+                padding: 0.5em 1.5em;
+            }
             .image {
                 min-width: 180px;
                 min-height: 180px;

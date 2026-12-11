@@ -1,40 +1,52 @@
-import React from 'react';
+import packageInfo from '../../../package.json';
+import { SearchStatus } from '../../store/searchSlice';
 import './Info.scss';
 
 interface Props {
-    status: string;
+    status: SearchStatus;
 }
-const Info: React.FC<Props> = ({ status }) => {
-    const urlPrefix = process.env.NODE_ENV === 'development' ? '' : '/cocktail-finder';
+
+const SHOWN_DEPENDENCIES = ['react', '@reduxjs/toolkit', 'react-redux', 'motion'] as const;
+const SHOWN_TOOLS = ['vite', 'sass', 'typescript'] as const;
+
+function withoutRange(version: string) {
+    return version.replace(/^[\^~]/, '');
+}
+
+function Info({ status }: Props) {
     return (
-        <div className="info">
+        <div className="info" aria-live="polite">
             {status === 'fetching' && <span>Searching...</span>}
             {status === 'empty' && <span>No result</span>}
+            {status === 'failed' && <span>The cocktail API did not answer. Try again.</span>}
             {status === 'initial' && (
                 <div className="about">
-                    <img src={`${urlPrefix}/logo-256.png`} alt="logo" className="logo" />
+                    <img src="/logo-256.png" alt="" className="logo" />
                     <b className="appName">Cocktail Finder</b>
                     <hr />
-                    <p className="version">React: 16.10.2</p>
-                    <p className="version">Redux: 4.0.4</p>
-                    <p className="version">React-redux: 7.1.1</p>
-                    <p className="version">Redux-thunk: 2.3.0</p>
-                    <p className="version">Node-sass: 4.12.0</p>
-                    <p className="version">React-pose: 4.0.9</p>
-                    <p className="version">Typescript: 3.6.4</p>
-
+                    {SHOWN_DEPENDENCIES.map(name => (
+                        <p className="version" key={name}>
+                            {name}: {withoutRange(packageInfo.dependencies[name])}
+                        </p>
+                    ))}
+                    {SHOWN_TOOLS.map(name => (
+                        <p className="version" key={name}>
+                            {name}: {withoutRange(packageInfo.devDependencies[name])}
+                        </p>
+                    ))}
                     <hr />
                     <a
                         className="version"
                         href="https://www.thecocktaildb.com/"
                         target="_blank"
-                        rel="noopener noreferrer">
+                        rel="noopener noreferrer"
+                    >
                         API
                     </a>
                 </div>
             )}
         </div>
     );
-};
+}
 
 export default Info;

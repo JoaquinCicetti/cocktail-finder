@@ -1,23 +1,25 @@
-import React from 'react';
-
 import { useTheme } from '../../hooks';
-import { Searcher, ToggleButton } from '../';
-import { AnimatedList, Favorites } from '..';
+import AnimatedList from '../AnimatedList/AnimatedList';
+import Favorites from '../Favorites/Favorites';
+import Searcher from '../Searcher/Searcher';
+import ToggleButton from '../ToggleButton/ToggleButton';
 import './App.scss';
 
-const App: React.FC = () => {
+function App() {
     const { theme, Themes, toggleTheme } = useTheme();
+    const isLight = theme === Themes.light;
 
     return (
-        <div className={theme === Themes.dark ? 'theme-dark' : 'theme-light'}>
-            <div className="container">
-                <ToggleButton checked={theme === Themes.light} toggle={toggleTheme} />
+        <div className={isLight ? 'theme-light' : 'theme-dark'}>
+            <main className="container">
+                <h1 className="visuallyHidden">Cocktail finder</h1>
+                <ToggleButton checked={isLight} toggle={toggleTheme} />
                 <Favorites />
                 <Searcher />
                 <AnimatedList />
-            </div>
+            </main>
         </div>
     );
-};
+}
 
 export default App;
