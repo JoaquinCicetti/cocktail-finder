@@ -1,79 +1,40 @@
-import React from 'react';
-import posed, { PoseGroup } from 'react-pose';
-import { useFirebaseConnect, useFirebase } from 'react-redux-firebase';
-import { useSelector } from 'react-redux';
+import { AnimatePresence, motion } from 'motion/react';
+import { toggleFavorite } from '../../store/favoritesSlice';
+import { useAppDispatch, useAppSelector } from '../../store/store';
 import './Favorites.scss';
 
-interface Favorite {
-    key: string;
-    value: {
-        id: string;
-        timestamp: number;
-        thumb: string;
-    };
-}
-interface FirebaseState {
-    firebase: {
-        ordered: {
-            favorites: Array<Favorite>;
-        };
-    };
-}
-const List = posed.ul({
-    exit: {
-        opacity: 0,
-    },
-    enter: {
-        opacity: 1,
-        transition: { default: { duration: 100 } },
-        beforeChildren: true,
-        staggerChildren: 120,
-    },
-});
-const AnimatedItem = posed.a({
-    exit: {
-        opacity: 0,
-    },
-    enter: { opacity: 1 },
-});
+const HIDDEN = { opacity: 0, scale: 0.6 };
+const SHOWN = { opacity: 1, scale: 1 };
 
-const Favorites: React.FC = () => {
-    useFirebaseConnect('cocktail-favorites');
-    const firebase = useFirebase();
-    const favorites = useSelector((state: FirebaseState) => state.firebase.ordered['cocktail-favorites']);
-    const handleClick = (id: string) => {
-        firebase
-            .ref(`cocktail-favorites/${id}`)
-            .remove()
-            .catch((e: string) => {
-                console.warn('error', e);
-            });
-    };
+function Favorites() {
+    const favorites = useAppSelector(state => state.favorites);
+    const dispatch = useAppDispatch();
+
+    if (favorites.length === 0) {
+        return <div className="favoritesList">No favourites yet</div>;
+    }
+
     return (
         <div className="favoritesList">
-            {favorites && favorites.length ? (
-                <List initialPose="exit" pose={'enter'} key="favoritesList">
-                    <PoseGroup key="favoritesGroup">
-                        {favorites.map((fav, index) => {
-                            return (
-                                <AnimatedItem key={`favorite_${fav.key}`} className="favorite">
-                                    <img
-                                        onClick={() => handleClick(fav.key)}
-                                        className="thumb"
-                                        key={`image${fav.key}`}
-                                        src={fav.value.thumb}
-                                        alt={fav.value.thumb}
-                                    />
-                                </AnimatedItem>
-                            );
-                        })}
-                    </PoseGroup>
-                </List>
-            ) : (
-                'Favorites not found'
-            )}
+            <ul aria-label="Favourites">
+                <AnimatePresence initial={false}>
+                    {favorites.map(favorite => (
+                        <motion.li key={favorite.id} initial={HIDDEN} animate={SHOWN} exit={HIDDEN}>
+                            <button
+                                type="button"
+                                className="favorite"
+                                title={`Remove ${favorite.name}`}
+                                aria-label={`Remove ${favorite.name} from favourites`}
+                                onClick={() => dispatch(toggleFavorite(favorite))}
+                            >
+                                <img className="thumb" src={favorite.thumb} alt="" />
+                            </button>
+                        </motion.li>
+                    ))}
+                </AnimatePresence>
+            </ul>
         </div>
     );
-};
+}
 
 export default Favorites;

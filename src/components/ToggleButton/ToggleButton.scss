@@ -1,5 +1,4 @@
-@import '../../themify.scss';
-@import '../../theme.scss';
+@use '../../themify' as *;
 .toggleButton {
     position: fixed;
     bottom: 0.5em;
@@ -12,8 +11,9 @@
     @include themify($themes) {
         background: themed('borderColor');
     }
-    &:active,
-    &:focus {
-        outline: none;
+    z-index: 2;
+    &:focus-visible {
+        outline: 2px solid $primaryColor;
+        outline-offset: 2px;
     }
 }

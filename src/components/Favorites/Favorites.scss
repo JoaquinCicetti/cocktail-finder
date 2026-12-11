@@ -1,5 +1,4 @@
-@import '../../themify.scss';
-@import '../../theme.scss';
+@use '../../themify' as *;
 .favoritesList {
     position: absolute;
     display: flex;
@@ -10,10 +9,27 @@
     justify-content: center;
     box-sizing: border-box;
     height: 50px;
-
+    @include themify($themes) {
+        color: themed('textColor');
+    }
     ul {
         padding: 0;
+        margin: 0;
         display: flex;
+        list-style: none;
+        max-width: 100%;
+        overflow-x: auto;
+    }
+    .favorite {
+        display: block;
+        padding: 0;
+        border: none;
+        border-radius: 50%;
+        background: none;
+        cursor: pointer;
+        &:focus-visible {
+            outline: 2px solid $primaryColor;
+        }
     }
     .thumb {
         margin: 0.2em;
@@ -21,18 +37,10 @@
         max-width: 48px;
         max-height: 48px;
         display: block;
-        cursor: pointer;
         transition: all $animationTime ease;
         &:hover {
             filter: grayscale(1);
             transform: scale(1.1);
-            + &:after {
-                @include themify($themes) {
-                    background: red;
-                }
-                width: 100px;
-                content: 'X';
-            }
         }
     }
 }

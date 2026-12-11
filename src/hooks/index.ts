@@ -1,2 +1,2 @@
-export { default as useMediaQuery } from './useMediaQuery';
+export { default as useDebouncedValue } from './useDebouncedValue';
 export { default as useTheme } from './useTheme';

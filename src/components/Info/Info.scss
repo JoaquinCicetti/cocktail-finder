@@ -1,5 +1,4 @@
-@import '../../themify.scss';
-@import '../../theme.scss';
+@use '../../themify' as *;
 
 .info {
     box-sizing: border-box;
@@ -19,9 +18,9 @@
             color: themed('textColor');
             border: 1px solid themed('textColor');
         }
-        .logo{
+        .logo {
             width: 48px;
-            margin: .5em auto;
+            margin: 0.5em auto;
         }
         .appName {
             font-size: 1.3em;
